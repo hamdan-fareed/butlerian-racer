@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Butlerian Racer</title>
+    <link rel="icon" href="./favicon.svg" />
+    <style>
+      html, body { margin: 0; height: 100%; background: #171717; overflow: hidden; }
+      canvas { display: block; position: fixed; inset: 0; width: 100vw; height: 100vh; }
+      /* The visible button is drawn in WebGL. This one handles mouse, keyboard and screen readers. */
+      #play, .spot { position: fixed; opacity: 0; border: 0; padding: 0; cursor: pointer; }
+      #error { position: fixed; left: 32px; top: 32px; color: #fff; font: 16px sans-serif; }
+    </style>
+  </head>
+  <body>
+    <canvas id="game" aria-label="Butlerian Racer"></canvas>
+    <button id="play">Play</button>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

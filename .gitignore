@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.DS_Store
+.claude/
+
+# private: style references and the design brief
+style-reference*
+spaceship-racer-prompt.md
