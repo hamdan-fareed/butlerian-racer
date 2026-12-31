@@ -2,54 +2,59 @@
 
 A pixel and ASCII spaceship racer for desktop browsers. Six ships, six zones, and no brakes.
 
+**[Play it here](https://hamdan-fareed.github.io/butlerian-racer/)**. You need a keyboard.
+
+## How to play
+
+Your ship flies by itself and never stops. You steer it, hop, and choose when to burn nitro.
+
+- **Dodge** what stands on the road. A crash breaks your ship apart and costs you time.
+- **Hop** over anything low.
+- **Collect blue orbs** for score. Each one is worth 10 points, and every metre is worth 5.
+- **Grab nitro canisters** when you see one. They are rare, so save the burn for a clear stretch.
+
 ## Controls
 
 | Key | What it does |
 |---|---|
-| A and D, or the arrow keys | Steer |
-| Shift | Burn nitro |
-| Space | Hop over anything low |
+| A and D, or left and right arrows | Steer |
+| Shift, W or up arrow | Burn nitro |
+| Space | Hop |
 | Esc | Pause |
-| R | Start over (while paused, or any time in Time Trial) |
-| M, C, S | Mode, ship, settings |
+| R | Start over, while paused or at any time in Time Trial |
+| M | Change mode |
+| C | Change ship |
+| S | Settings |
 
-## Run it on your own computer
+## Modes
 
-1. Install Node.js, version 20 or newer, from https://nodejs.org (choose the one marked LTS).
-2. Open Terminal and go to the game's folder: type `cd`, a space, drag the folder onto the window, and press Return.
-3. The first time only, type `npm install` and press Return.
-4. Type `npm run dev` and press Return.
-5. Open http://localhost:5173 in Safari or Chrome.
+- **Race:** three stages against five rivals. Four levels: Easy, Normal, Hard and Insane.
+- **Endless:** fly as far as you can. It keeps getting faster, and the third hit ends the run.
+- **Time Trial:** four fixed courses, alone against your own best run. Reach each gate before it shuts.
+- **Elimination:** six ships, five gates. The last one at each gate is out.
 
-To stop it, press Control and C in Terminal.
+## Zones
 
-## Put it online with GitHub Pages
+| Zone | What to expect |
+|---|---|
+| Green | Asteroids and low barricades |
+| Blue | Ice, and doors in it |
+| Pink | Columns that come up out of the road |
+| Acid | A road that falls away. Striped parts go first |
+| Crimson | Mines, drifting from lane to lane |
+| Void | Three lanes, and a bit of everything |
 
-1. Create a new public repository on https://github.com/new. Do not add a README there.
-2. In the repository, open Settings, then Pages. Under "Source", choose "GitHub Actions".
-3. In Terminal, in the game's folder, run these one at a time, with your own user name and repository name:
+Press Z on the mode screen to pick your own three zones for a race.
 
-   ```
-   git init -b main
-   git add .
-   git commit -m "Butlerian Racer"
-   git remote add origin https://github.com/USERNAME/REPOSITORY.git
-   git push -u origin main
-   ```
+## Ships
 
-4. Open the Actions tab and wait for the green tick, about two minutes.
-5. The game is at `https://USERNAME.github.io/REPOSITORY/`.
+They all fly the same. The difference is how you earn them.
 
-Every later push to `main` tests the game and publishes it again. If a test fails, the old version stays online.
-
-## Change how it plays
-
-Speeds, handling, nitro, difficulty, unlock order and colours are all in `src/config.ts`. After a change, run `npm test`: it flies hundreds of races to make sure every course can still be passed.
-
-## Add nasheeds
-
-Put the files in `public/audio/nasheeds/` and list their names in `list.json` in the same folder, for example `[{ "file": "first.mp3" }, { "file": "second.mp3" }]`. A switch then appears in Settings. It is off until a player turns it on.
-
-## Credits
-
-Built with [three.js](https://threejs.org) (MIT). Fonts: Jersey 10 and Nunito (SIL Open Font License). Full texts are in `public/licenses.txt`.
+| Ship | How to get it |
+|---|---|
+| Meridian | Yours from the start |
+| Lance | Win a race |
+| Anvil | Finish a race without a crash |
+| Jara | Pick up 120 orbs in one race |
+| Trestle | Fly 8000 m in one Endless run |
+| Silah | Win on Hard or Insane |
