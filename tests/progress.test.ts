@@ -1,4 +1,4 @@
-import { PLAYER, RIVALS, SHIPS, UNLOCKS, ZONE_ORDER, type ZoneName } from '../src/config';
+import { PLAYER, RIVALS, SHIPS, TRIAL, UNLOCKS, ZONE_ORDER, type ZoneName } from '../src/config';
 import { ghostAt, Race } from '../src/game/race';
 import { comingUp, courses, finishRace, finishTrial, has, modeName, modeOpen, planRace, shipOpen, useShip, zones } from '../src/progress';
 import { restore, restoreTrials, save, setTrial, trials } from '../src/save';
@@ -16,25 +16,25 @@ function over(place: number, crashes = 3, orbs = 40, endless = 0) {
   return finishRace(race, p.mode);
 }
 
-// From the first launch to everything open
-const opened: string[] = [], seen: ZoneName[] = [];
-check(zones().join() === 'green' && !has('ships') && !has('modes') && comingUp().includes('ships'), 'a new player sees too much');
-save.mode = 'insane';
-check(planRace().mode === 'easy', 'the first race must be easy'); save.mode = 'easy';
-check(planRace().stages[2].to === 3600 && !planRace().rules.hops, 'the first race is short, without hops');
-for (let n = 1; n <= 15; n++) {
-  const p = planRace(), names = p.stages.map((s) => s.zone), fresh = save.fresh;
-  check(names.length === 3 && names.every((z) => zones().includes(z)), `race ${n} goes somewhere closed`);
-  check(!fresh || names.includes(fresh), `race ${n} skips the zone that just opened`);
-  check(zones().length < 3 || new Set(names).size === 3, `race ${n} repeats a zone`);
-  check(names.every((z, i) => !i || zones().length < 3 || ZONE_ORDER.indexOf(z) > ZONE_ORDER.indexOf(names[i - 1])), `race ${n} is out of order`);
+// A brand-new player has every mode, level and zone, and only the ships to earn
+const MODES = ['easy', 'normal', 'hard', 'insane', 'endless', 'trial', 'elimination'] as const;
+check(save.races === 0 && !save.all, 'this must start as a new player');
+for (const m of MODES) { check(modeOpen(m), `${m} is closed at first`); save.mode = m; check(planRace().mode === m, `choosing ${m} does nothing`); }
+for (const f of ['ships', 'modes', 'levels', 'hops', 'pick', 'trial', 'elimination'] as const) check(has(f), `${f} is missing at first`);
+check(zones().length === 6 && courses().length === TRIAL.courses.length && !comingUp() && UNLOCKS.every((u) => u.after === 0), 'something is held back');
+check(SHIPS.filter(shipOpen).length === 1, 'ships are to be earned');
+save.mode = 'easy';
+check(planRace().stages[2].to === 3600 && planRace().stages.map((s) => s.zone).join() === 'green,blue,pink' && !!planRace().rules.hops, 'the first race is short, through three zones');
+save.zones = ['acid', 'crimson', 'void']; check(planRace().stages.map((s) => s.zone).join() === 'acid,crimson,void', 'zones chosen before the first race are ignored'); save.zones = [];
+const seen: ZoneName[] = [];
+for (let n = 1; n <= 40; n++) {
+  const names = planRace().stages.map((s) => s.zone);
+  check(new Set(names).size === 3, `race ${n} repeats a zone`);
+  check(names.every((z, i) => !i || ZONE_ORDER.indexOf(z) > ZONE_ORDER.indexOf(names[i - 1])), `race ${n} is out of order`);
   names.forEach((z) => seen.includes(z) || seen.push(z));
-  const told = comingUp(), got = over(5), due = UNLOCKS.filter((u) => u.after === n);
-  check(got.length === due.length && !!told === due.length > 0, `after race ${n}: ${got.map((m) => m.title)}`);
-  got.forEach((m) => opened.push(`${n} ${m.title}`));
+  check(!over(5).length, `race ${n} announces something`);
 }
-check(opened.length === UNLOCKS.length && zones().length === 6, 'something never opened');
-for (const l of ['normal', 'hard', 'insane', 'endless', 'trial', 'elimination'] as const) check(modeOpen(l), `${l} is still closed`);
+check(seen.length === 6, 'some zone never comes up');
 
 // Ships, by what was done
 const ship = (n: string) => SHIPS.find((s) => s.shape === n)!;
@@ -85,10 +85,10 @@ check(courses().length === 4 && planRace().seed === 101 && planRace().rules.tria
 // Old and broken saves
 save.mode = 'easy';
 save.zones = [];
-restore({ mode: 'normal', runs: [{ metres: 500, score: 9 }] }); check(save.races === 5 && zones().length === 3, 'an older save loses its zones');
+restore({ mode: 'normal', runs: [{ metres: 500, score: 9 }] }); check(save.races === 5 && zones().length === 6, 'an older save loses its zones');
 restore({ mode: 'x', races: -2, ship: 'annulus', ships: ['nope'], volume: 'loud', zones: ['mars'], bests: { easy: 4 }, quality: 'ultra' });
 check(save.races === 0 && save.ship !== 'annulus' && save.volume === 70 && !save.zones.length && save.quality === 'high', 'a broken save gets through');
 restore(null); restore({ all: true }); check(zones().length === 6 && SHIPS.every(shipOpen) && has('pick') && !comingUp(), 'Unlock everything misses something');
 
 if (bad) throw new Error(`${bad} problem(s)`);
-console.log(`progress: checks passed. ${opened.join(', ')}`);
+console.log(`progress: checks passed.`);

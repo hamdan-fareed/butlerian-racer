@@ -54,7 +54,7 @@ void main(){
       { name: 'Mute', ...flip(() => save.mute, (on) => (save.mute = on)) },
       { name: 'Graphics', value: () => save.quality[0].toUpperCase() + save.quality.slice(1), change: (by) => { save.quality = QUALITIES[(QUALITIES.indexOf(save.quality) + by + 3) % 3]; } },
       { name: 'Reduced motion', ...flip(() => save.calm ?? this.system(), (on) => (save.calm = on)) },
-      { name: 'Unlock everything', ...flip(() => save.all, (on) => { save.all = on; if (!shipOpen(SHIPS.find((s) => s.shape === PLAYER.shape)!)) useShip(SHIPS[0]); }) },
+      { name: 'Unlock all ships', ...flip(() => save.all, (on) => { save.all = on; if (!shipOpen(SHIPS.find((s) => s.shape === PLAYER.shape)!)) useShip(SHIPS[0]); }) },
       { name: 'Nasheeds', ...flip(() => save.nasheeds, (on) => (save.nasheeds = on)), shown: () => this.nasheeds.tracks.length > 0 },
       { name: 'Nasheed volume', value: () => String(save.nasheedVolume), change: (by) => { save.nasheedVolume = step(save.nasheedVolume, by); }, shown: () => this.nasheeds.tracks.length > 0 && save.nasheeds },
     ];

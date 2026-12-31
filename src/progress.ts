@@ -39,7 +39,8 @@ export function planRace(random = Math.random): Plan {
     for (let i = 0; five.length < ELIMINATION.gates; i++) five.push(five[i]);
     return { mode, stages: gateStages(five, ELIMINATION.gateLength, level()), rules: { level: level(), elimination: true, hops } };
   }
-  if (save.races === 0 && !save.all) return { mode, stages: makeStages(mode, ['green', 'green', 'green'], RACE.firstLength), rules: { level: mode, hops } };
+  // The very first race is a short one through the gentler zones, unless the player has already chosen.
+  if (save.races === 0 && !save.all && mode === 'easy' && save.zones.length !== 3) return { mode, stages: makeStages(mode, ['green', 'blue', 'pink'], RACE.firstLength), rules: { level: mode, hops } };
   return { mode, stages: makeStages(mode, pickZones(pool, random)), rules: { level: mode, hops } };
 }
 function pickZones(pool: ZoneName[], random: () => number) {

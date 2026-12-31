@@ -19,7 +19,7 @@ interface Saved {
   zones: ZoneName[];
   /** A zone that has just opened: the next race goes there. */
   fresh: ZoneName | null;
-  /** "Unlock everything" is on. */
+  /** "Unlock all ships" is on. */
   all: boolean;
   volume: number; mute: boolean; quality: Quality;
   /** Reduced motion. null: whatever the computer is set to. */

@@ -355,19 +355,19 @@ export const SHIPS: Ship[] = [
 /** The ship in use. It changes when another one is picked. */
 export const PLAYER: RivalLook & { name: string } = { ...SHIPS[0], name: 'You' };
 
-/** What opens after how many races, won or lost. An Endless run counts as one. */
+/** What opens after how many races, won or lost. 0: there from the first launch, as everything is now. Ships are earned (SHIPS). */
 export type Feature = 'ships' | 'modes' | 'levels' | 'hops' | 'pick' | 'trial' | 'elimination';
 export const UNLOCKS: { after: number; zone?: ZoneName; feature?: Feature; title: string; line: string }[] = [
-  { after: 1, feature: 'ships', title: 'Ships', line: 'Six to find. C opens them.' },
-  { after: 2, feature: 'modes', title: 'Endless', line: 'No finish line. M changes mode.' },
-  { after: 2, zone: 'blue', title: 'Blue zone', line: 'Ice, and doors in it.' },
-  { after: 3, feature: 'levels', title: 'Levels', line: 'Normal, Hard and Insane. M changes mode.' },
-  { after: 3, feature: 'hops', title: 'Hop', line: 'Space clears anything low.' },
-  { after: 5, zone: 'pink', title: 'Pink zone', line: 'Columns that come up out of the road.' },
-  { after: 5, feature: 'trial', title: 'Time Trial', line: 'You against your best run. M changes mode.' },
-  { after: 7, zone: 'acid', title: 'Acid zone', line: 'The road falls away. Striped parts go first.' },
-  { after: 7, feature: 'elimination', title: 'Elimination', line: 'Last at a gate is out. M changes mode.' },
-  { after: 10, zone: 'crimson', title: 'Crimson zone', line: 'Mines, drifting from lane to lane.' },
-  { after: 14, zone: 'void', title: 'Void zone', line: 'Three lanes, a bit of everything.' },
-  { after: 14, feature: 'pick', title: 'Your own three', line: 'Pick the zones yourself. Z on the mode screen.' },
+  { after: 0, feature: 'ships', title: 'Ships', line: 'Six to find. C opens them.' },
+  { after: 0, feature: 'modes', title: 'Endless', line: 'No finish line. M changes mode.' },
+  { after: 0, zone: 'blue', title: 'Blue zone', line: 'Ice, and doors in it.' },
+  { after: 0, feature: 'levels', title: 'Levels', line: 'Normal, Hard and Insane. M changes mode.' },
+  { after: 0, feature: 'hops', title: 'Hop', line: 'Space clears anything low.' },
+  { after: 0, zone: 'pink', title: 'Pink zone', line: 'Columns that come up out of the road.' },
+  { after: 0, feature: 'trial', title: 'Time Trial', line: 'You against your best run. M changes mode.' },
+  { after: 0, zone: 'acid', title: 'Acid zone', line: 'The road falls away. Striped parts go first.' },
+  { after: 0, feature: 'elimination', title: 'Elimination', line: 'Last at a gate is out. M changes mode.' },
+  { after: 0, zone: 'crimson', title: 'Crimson zone', line: 'Mines, drifting from lane to lane.' },
+  { after: 0, zone: 'void', title: 'Void zone', line: 'Three lanes, a bit of everything.' },
+  { after: 0, feature: 'pick', title: 'Your own three', line: 'Pick the zones yourself. Z on the mode screen.' },
 ];
